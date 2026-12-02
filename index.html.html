@@ -92,7 +92,12 @@ function build(){
   SITE.sections.forEach(s=>{
     h+=`<section id="${s.id}"><h2 data-e>${s.title}</h2><p class="lead" data-e>${s.lead}</p>`;
     if(s.cards)h+=`<div class="grid">${s.cards.map(c=>card(c[0],c[1])).join("")}</div>`;
-    if(s.steps)h+=s.steps.map(c=>`<div class="step"><h3 data-e>${c[0]}</h3><p data-e>${c[1]}</p></div>`).join("")+ph("Foto ou vídeo da etapa");
+    if(s.steps)h+=s.steps.map(c=>`<div class="step"><h3 data-e>${c[0]}</h3><p data-e>${c[1]}</p></div>`).join("")+ph("Foto ou vídeo da etapa"  if(s.id === "fim") {
+    h += ph("C:\Users\AGROTECH\Downloads");
+  } else {
+    h += ph("Foto ou vídeo da etapa");
+  }
+});
     h+=`<button class="addc">＋ Adicionar card nesta seção</button></section>`;
   });
   h+=`<section id="subsistemas"><h2 data-e>Subsistemas</h2><p class="lead" data-e>O robô por dentro, parte por parte.</p></section>`;
